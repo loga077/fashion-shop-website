@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 330 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 330 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 330 10% 15%;
+
+    --primary: 328 100% 54%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-soft: 330 100% 95%;
+    --primary-glow: 328 100% 64%;
+
+    --secondary: 340 70% 88%;
+    --secondary-foreground: 330 10% 15%;
+
+    --muted: 340 30% 96%;
+    --muted-foreground: 330 10% 50%;
+
+    --accent: 45 100% 72%;
+    --accent-foreground: 330 10% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 20% 92%;
+    --input: 340 20% 92%;
+    --ring: 328 100% 54%;
+
+    --radius: 0.75rem;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(328 100% 54%), hsl(328 100% 64%));
+    --gradient-soft: linear-gradient(180deg, hsl(0 0% 100%), hsl(340 100% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(340 100% 97%) 0%, hsl(330 100% 95%) 100%);
+    
+    --shadow-elegant: 0 10px 40px -10px hsl(328 100% 54% / 0.2);
+    --shadow-glow: 0 0 40px hsl(328 100% 64% / 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 330 15% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 330 15% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 330 15% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 328 100% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 330 20% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 330 20% 20%;
+    --muted-foreground: 340 10% 65%;
+
+    --accent: 45 100% 72%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 330 20% 20%;
+    --input: 330 20% 20%;
+    --ring: 328 100% 54%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+  
+  .story-link {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+  
+  /* Smooth scroll behavior */
+  html {
+    @apply scroll-smooth;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-glow;
+  }
+}
